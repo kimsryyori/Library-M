@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Library Management Category -->
+        <record id="module_category_library" model="ir.module.category">
+            <field name="name">Library Management</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Library Privilege -->
+        <record id="privilege_library_management" model="res.groups.privilege">
+            <field name="name">Library Management</field>
+            <field name="category_id"
+                   ref="module_category_library"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Librarian Group -->
+        <record id="group_library_librarian" model="res.groups">
+            <field name="name">Librarian</field>
+            <field name="privilege_id"
+                   ref="privilege_library_management"/>
+        </record>
+
+        <!-- Reader Group -->
+        <record id="group_library_reader" model="res.groups">
+            <field name="name">Reader</field>
+            <field name="privilege_id"
+                   ref="privilege_library_management"/>
+        </record>
+
+        <!-- Reader Record Rule -->
+        <record id="rule_library_book_reader" model="ir.rule">
+            <field name="name">
+                Reader: Available and Own Borrowed Books
+            </field>
+            <field name="model_id"
+                   ref="model_library_book"/>
+            <field name="groups"
+                   eval="[(4, ref('group_library_reader'))]"/>
+            <field name="domain_force">
+                ['|',
+                    ('state', '!=', 'borrowed'),
+                    ('borrower_id', '=', user.partner_id.id)
+                ]
+            </field>
+        </record>
+
+    </data>
+</odoo>

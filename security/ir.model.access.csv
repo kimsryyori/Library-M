@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_library_book_librarian,library.book.librarian,model_library_book,library_management.group_library_librarian,1,1,1,1
+access_library_book_reader,library.book.reader,model_library_book,library_management.group_library_reader,1,0,0,0
+access_library_category_librarian,library.category.librarian,model_library_category,library_management.group_library_librarian,1,1,1,1
+access_library_category_reader,library.category.reader,model_library_category,library_management.group_library_reader,1,0,0,0
+access_library_author_librarian,library.author.librarian,model_library_author,library_management.group_library_librarian,1,1,1,1
+access_library_author_reader,library.author.reader,model_library_author,library_management.group_library_reader,1,0,0,0
