@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- BOOK FORM VIEW -->
+
+    <record id="view_library_book_form" model="ir.ui.view">
+        <field name="name">library.book.form</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <form string="Book">
+                <header>
+                    <button
+                        name="action_borrow"
+                        type="object"
+                        string="Borrow"
+                        class="btn-primary"
+                        groups="library_management.group_library_librarian,library_management.group_library_reader"
+                        invisible="state != 'draft'"
+                    />
+
+                    <button
+                        name="action_return"
+                        type="object"
+                        string="Return"
+                        class="btn-primary"
+                        groups="library_management.group_library_librarian"
+                        invisible="state != 'borrowed'"
+                    />
+
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,borrowed,returned"
+                    />
+
+                </header>
+                <sheet>
+                    <div class ="d-flex flex-row align-items-start gap-4">
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="author"/>
+                                <field name="author_ids"
+                                       widget="many2many_tags"/>
+                                <field name="isbn"/>
+                                <field name="category_id"/>
+                                <field name="publisher"/>
+                                <field name="language"/>
+                            </group>
+
+                            <group>
+                                <field name="publish_date"/>
+                                <field name="pages"/>
+                                <field name="loan_period_days"/>
+                            </group>
+                        </group>
+
+                        <group string="Borrowing Information">
+                            <field name="borrower_id"/>
+                            <field name="borrow_date"/>
+                            <field name="return_date"/>
+                            <field name="is_overdue" readonly="1"/>
+                        </group>
+
+                        <div style ="width: 220px; flex: 0 0 220px;">
+                            <label for ="image_1920" string ="Book Cover"/>     #Book new
+                            <field name ="image_1920"
+                                   widget ="image"
+                                   nolabel ="1"
+                                   options ="{'size': [200, 260]}"/>
+                        </div>
+
+                    </div>
+
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Book Pivot View -->
+    <record id="view_library_book_pivot" model="ir.ui.view">
+        <field name="name">library.book.pivot</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <pivot string="Application" sample="1">
+                <field name="name"/>
+                <field name="isbn" />
+                <field name="author"/>
+                <field name="category_id"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- BOOK SEARCH VIEW -->
+    <record id="view_library_book_search" model="ir.ui.view">
+        <field name="name">library.book.search</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <search string="Search Books">
+
+                <!-- Search Fields -->
+                <field name="name"/>
+                <field name="isbn"/>
+                <field name="author"/>
+                <field name="category_id"/>
+                <field name="borrower_id"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Book Kanban View -->
+    <record id="view_library_book_kanban" model="ir.ui.view">
+        <field name="name">library.book.kanban</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="name"/>
+                <field name="author"/>
+                <field name="category_id"/>
+                <field name="state"/>
+                <field name="borrower_id"/>
+                <field name="publish_date"/>
+
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+
+                            <div class="mb-2">
+                                <strong>
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+
+                            <div>
+                                <strong>Author:</strong>
+                                <field name="author"/>
+                            </div>
+
+                            <div>
+                                <strong>Category:</strong>
+                                <field name="category_id"/>
+                            </div>
+
+                            <div>
+                                <strong>State:</strong>
+                                <field name="state" widget="badge"/>
+                            </div>
+
+                            <div>
+                                <strong>Borrower:</strong>
+                                <field name="borrower_id"/>
+                            </div>
+
+                            <div>
+                                <strong>Published:</strong>
+                                <field name="publish_date"/>
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <!-- BOOK WINDOW ACTION -->
+    <record id="action_library_book" model="ir.actions.act_window">
+        <field name="name">Library Book Records</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_library_book_search"/>
+        <field name="context">
+            {'search_default_group_by_state': 1}
+        </field>
+    </record>
+
+    <!-- CATEGORY LIST VIEW -->
+
+    <record id="view_library_category_list" model="ir.ui.view">
+        <field name="name">library.category.list</field>
+        <field name="model">library.category</field>
+        <field name="arch" type="xml">
+            <list string="Categories">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- CATEGORY FORM VIEW -->
+    <record id="view_library_category_form" model="ir.ui.view">
+        <field name="name">library.category.form</field>
+        <field name="model">library.category</field>
+        <field name="arch" type="xml">
+            <form string="Category">
+                <sheet>
+
+                    <group>
+                        <field name="name"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Books">
+                            <field name="book_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="isbn"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- CATEGORY WINDOW ACTION -->
+    <record id="action_library_category" model="ir.actions.act_window">
+        <field name="name">Library Categories</field>
+        <field name="res_model">library.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
