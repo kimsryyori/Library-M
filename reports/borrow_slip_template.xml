@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_borrow_slip">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="book">
+                <t t-call="web.external_layout">
+
+                    <div class="page">
+
+                        <h2 class="text-center">
+                            Library Borrow Slip
+                        </h2>
+
+                        <hr/>
+
+                        <p>
+                            <strong>Book Name:</strong>
+                            <span t-field="book.name"/>
+                        </p>
+
+                        <p>
+                            <strong>ISBN:</strong>
+                            <span t-field="book.isbn"/>
+                        </p>
+
+                        <p>
+                            <strong>Author:</strong>
+                            <span t-field="book.author"/>
+                        </p>
+
+                        <p>
+                            <strong>Category:</strong>
+                            <span t-field="book.category_id.name"/>
+                        </p>
+
+                        <hr/>
+
+                        <p>
+                            <strong>Borrower:</strong>
+                            <span t-field="book.borrower_id.name"/>
+                        </p>
+
+                        <p>
+                            <strong>Borrow Date:</strong>
+                            <span t-field="book.borrow_date"/>
+                        </p>
+
+                        <p>
+                            <strong>Expected Return Date:</strong>
+                            <span t-field="book.return_date"/>
+                        </p>
+
+                        <br/><br/>
+
+                        <div class="row">
+                            <div class="col-6 text-center">
+                                ______________________
+                                <br/>
+                                Borrower's Signature
+                            </div>
+
+                            <div class="col-6 text-center">
+                                ______________________
+                                <br/>
+                                Librarian's Signature
+                            </div>
+                        </div>
+
+                    </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

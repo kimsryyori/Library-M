@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_borrow_slip" model="ir.actions.report">
+        <field name="name">borrow slip</field>
+        <field name="model">library.book</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name ="report_name">library_management.report_borrow_slip</field>
+        <field name ="report_file">library_management.report_borrow_slip</field>
+        <field name ="binding_model_id" ref ="model_library_book"/>
+        <field name ="binding_type">report</field>
+    </record>
+</odoo>
+
